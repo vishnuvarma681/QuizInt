@@ -7,7 +7,7 @@ class LoadingView extends StatelessWidget {
 
   const LoadingView({
     super.key,
-    this.message = 'Loading questions from AI. Please wait...',
+    this.message = 'Loading questions. Please wait...',
   });
 
   @override

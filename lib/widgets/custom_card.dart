@@ -47,7 +47,7 @@ class CustomSelectionCard extends StatelessWidget {
           splashColor: AppTheme.primaryColor.withOpacity(0.1),
           highlightColor: AppTheme.primaryColor.withOpacity(0.05),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 22.0),
+            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 15.0),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +64,7 @@ class CustomSelectionCard extends StatelessWidget {
                     child: Icon(
                       icon,
                       color: isSelected ? AppTheme.primaryColor : AppTheme.textSecondaryColor,
-                      size: 28,
+                      size: 25,
                     ),
                   ),
                   const SizedBox(height: 18),

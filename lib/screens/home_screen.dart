@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
-        title: const Text('TechQuiz AI'),
+        title: const Text('QuizInt'),
         actions: [
           IconButton(
             icon: const Icon(Icons.account_circle_outlined, size: 28),
@@ -102,7 +102,7 @@ class HomeScreen extends StatelessWidget {
                         crossAxisCount: columns,
                         crossAxisSpacing: 16,
                         mainAxisSpacing: 16,
-                        childAspectRatio: columns == 1 ? 2.0 : 0.95,
+                        childAspectRatio: columns == 1 ? 1.5 : 0.95,
                       ),
                       itemCount: AppConstants.domains.length,
                       itemBuilder: (context, index) {

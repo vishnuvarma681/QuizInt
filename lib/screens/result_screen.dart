@@ -196,7 +196,7 @@ class ResultScreen extends StatelessWidget {
                 
                 // Action Buttons
                 CustomButton(
-                  text: 'Retake Quiz (New AI Questions)',
+                  text: 'Retake Quiz',
                   icon: Icons.refresh,
                   onPressed: () {
                     // Reset quiz details (clearing previous questions/answers but retaining domain/difficulty)

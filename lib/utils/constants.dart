@@ -4,7 +4,7 @@ class AppConstants {
   // Replace with your local machine's IP address if testing on a physical device.
   // '10.0.2.2' is the standard alias for the host machine in the Android Emulator.
   // Use 'localhost' or '127.0.0.1' for web/desktop or iOS emulator.
-  static const String apiBaseUrl = 'http://10.0.2.2:8080';
+  static const String apiBaseUrl = 'http://10.226.181.37:8080';
   
   // Timeout for API requests in seconds
   static const int apiTimeoutSeconds = 60;
@@ -50,6 +50,11 @@ class AppConstants {
       'name': 'Data Structures & Algorithms',
       'icon': Icons.account_tree,
       'description': 'Trees, graphs, dynamic programming, sorting, searching, and complexity analysis.',
+    },
+    {
+      'name': 'Cyber Security',
+      'icon': Icons.security,
+      'description': 'Network security, ethical hacking, cryptography, vulnerability assessment, penetration testing, and threat detection.',
     },
   ];
 }

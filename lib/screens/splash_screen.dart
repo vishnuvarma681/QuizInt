@@ -62,7 +62,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'TechQuiz AI',
+              'QuizInt',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: AppTheme.textPrimaryColor,
                     fontWeight: FontWeight.bold,
@@ -72,6 +72,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(height: 8),
             Text(
               'Dynamic AI-Powered Quiz Application',
+              textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AppTheme.textSecondaryColor,
                   ),

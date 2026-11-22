@@ -1,8 +1,21 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import '../models/quiz_question.dart';
 import '../utils/constants.dart';
+
+/// Exception whose toString() is a clean, user-facing message
+/// (no "Exception: " prefix when shown in the UI).
+class ApiException implements Exception {
+  final String message;
+  final int? statusCode;
+
+  ApiException(this.message, {this.statusCode});
+
+  @override
+  String toString() => message;
+}
 
 class ApiService {
   final http.Client _client;
@@ -11,9 +24,10 @@ class ApiService {
 
   Future<List<QuizQuestion>> generateQuiz(String domain, String difficulty) async {
     final url = Uri.parse('${AppConstants.apiBaseUrl}/generateQuiz');
-    
+
     try {
-      final response = await _client.post(
+      final response = await _client
+          .post(
         url,
         headers: {
           'Content-Type': 'application/json',
@@ -23,40 +37,68 @@ class ApiService {
           'domain': domain,
           'difficulty': difficulty,
         }),
-      ).timeout(const Duration(seconds: AppConstants.apiTimeoutSeconds));
+      )
+          .timeout(const Duration(seconds: AppConstants.apiTimeoutSeconds));
 
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> responseData = jsonDecode(response.body);
-        final List<dynamic> questionsJson = responseData['questions'] ?? [];
-        
-        if (questionsJson.isEmpty) {
-          throw Exception('The AI returned an empty list of questions. Please try again.');
-        }
+      // Decode as UTF-8 explicitly so non-ASCII characters are not garbled.
+      final body = utf8.decode(response.bodyBytes);
 
-        return questionsJson
-            .map((q) => QuizQuestion.fromJson(q as Map<String, dynamic>))
-            .toList();
-      } else {
-        // Try parsing error message from server
-        try {
-          final Map<String, dynamic> errData = jsonDecode(response.body);
-          final String errMsg = errData['message'] ?? 'Failed to generate quiz from server.';
-          throw Exception(errMsg);
-        } catch (_) {
-          throw Exception('Server returned an error status: ${response.statusCode}');
-        }
+      if (response.statusCode != 200) {
+        throw ApiException(
+          _extractErrorMessage(body, response.statusCode),
+          statusCode: response.statusCode,
+        );
       }
-    } on SocketException {
-      throw Exception('No internet connection. Please verify your connection and check if the backend is running at ${AppConstants.apiBaseUrl}.');
-    } on HandshakeException {
-      throw Exception('SSL/Handshake exception occurred while communicating with the server.');
-    } on http.ClientException {
-      throw Exception('A client network error occurred. Please verify the backend API endpoint.');
-    } catch (e) {
-      if (e.toString().contains('TimeoutException')) {
-        throw Exception('The request timed out. AI generation took too long. Please retry.');
+
+      final decoded = jsonDecode(body);
+      if (decoded is! Map<String, dynamic>) {
+        throw ApiException('Unexpected response format from the server.');
       }
+
+      final questionsJson = decoded['questions'];
+      if (questionsJson is! List || questionsJson.isEmpty) {
+        throw ApiException(
+            'The AI returned an empty list of questions. Please try again.');
+      }
+
+      return questionsJson
+          .map((q) => QuizQuestion.fromJson(q as Map<String, dynamic>))
+          .toList();
+    } on ApiException {
       rethrow;
+    } on TimeoutException {
+      throw ApiException(
+          'The request timed out. AI generation took too long. Please retry.');
+    } on SocketException {
+      throw ApiException(
+          'No internet connection, or the backend is unreachable at ${AppConstants.apiBaseUrl}.');
+    } on HandshakeException {
+      throw ApiException(
+          'SSL/Handshake error occurred while communicating with the server.');
+    } on http.ClientException {
+      throw ApiException(
+          'A network error occurred. Please verify the backend API endpoint.');
+    } on FormatException {
+      throw ApiException('The server sent a response that could not be read.');
+    } catch (e) {
+      // e.g. a TypeError from QuizQuestion.fromJson on malformed data
+      throw ApiException('Something went wrong while loading the quiz: $e');
     }
+  }
+
+  /// Pulls a readable message out of an error response body, if there is one.
+  String _extractErrorMessage(String body, int statusCode) {
+    try {
+      final data = jsonDecode(body);
+      if (data is Map<String, dynamic>) {
+        final msg = data['message'] ?? data['error'];
+        if (msg is String && msg.trim().isNotEmpty) {
+          return msg;
+        }
+      }
+    } catch (_) {
+      // body wasn't JSON; fall through to the generic message
+    }
+    return 'Server returned an error (status $statusCode).';
   }
 }

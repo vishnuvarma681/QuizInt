@@ -125,7 +125,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Welcome to TechQuiz AI',
+                    'Welcome to QuizInt',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           color: AppTheme.textPrimaryColor,
                           fontWeight: FontWeight.bold,
@@ -133,7 +133,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Register or Log In to test your CS skills',
+                    'Register or Log In to test your Computer skills',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppTheme.textSecondaryColor,
                         ),
@@ -161,7 +161,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                               Tab(text: 'Sign Up'),
                             ],
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 10),
                           
                           // TabBar View Content
                           SizedBox(
@@ -194,6 +194,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       key: _loginFormKey,
       child: Column(
         children: [
+          SizedBox(height: 10),
           // Email
           TextFormField(
             controller: _loginEmailController,
