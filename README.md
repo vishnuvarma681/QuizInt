@@ -6,7 +6,7 @@ The application allows users to select computer science domains, choose difficul
 
 ## Demo Video
 
-https://drive.google.com/file/d/1ARa8LL-EsjNGQFTPGgskWUReGtEQXxUl/view?usp=drive_link
+[Watch QuizInt Demo](https://drive.google.com/file/d/1ARa8LL-EsjNGQFTPGgskWUReGtEQXxUl/view?usp=drive_link)
 
 ## Features
 
